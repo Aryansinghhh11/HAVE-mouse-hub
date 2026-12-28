@@ -1,0 +1,7 @@
+tools/
+test/
+submissions.json
+.env*
+*.log
+README.md
+node_modules/

@@ -1,18 +1,14 @@
 {
   "name": "have-mouse-hub",
-  "version": "1.0.0",
-  "description": "Secure full-stack database and encyclopedia for gaming and productivity mice.",
-  "main": "server.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "HAVE mouse guide and comparison catalogue",
   "scripts": {
+    "build": "node build.js",
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "node --test test/*.test.js"
   },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "express": "^4.19.2",
-    "jsonwebtoken": "^9.0.2"
-  },
-  "author": "HAVE",
+  "engines": { "node": ">=20" },
   "license": "ISC"
 }

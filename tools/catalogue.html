@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>HAVE · Offline catalogue editor</title>
+<link rel="stylesheet" href="../public/style.css">
+<link rel="stylesheet" href="editor.css">
+<script defer src="../public/catalogue.js"></script>
+<script defer src="editor.js"></script>
+<main class="wrap section">
+  <h2>Offline catalogue editor</h2>
+  <p>Choose a model or start a new one. Edits stay in this tab until you export your catalogue. Reload to discard changes.</p>
+  <div class="selectors"><label>Models<select id="models"></select></label><div class="actions"><button class="btn secondary" id="add">New model</button><button class="btn secondary" id="remove">Remove</button></div></div>
+  <form id="edit" method="post">
+    <div class="selectors" id="fields"></div>
+    <div class="actions"><button class="btn primary">Save in tab</button><button class="btn secondary" id="export" type="button">Export database.json</button></div>
+    <p id="status" role="status"></p>
+  </form>
+  <p>Replace the project’s database.json with your export and run <code>npm run build</code>. Review the result before publishing. Place new product images in public/images before building.</p>
+</main>
+</html>

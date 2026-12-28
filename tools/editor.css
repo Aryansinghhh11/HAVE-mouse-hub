@@ -1,0 +1,6 @@
+main.wrap{max-width:900px}
+main h2+p,main>p{max-width:68ch}
+main>p,#status{margin-top:1.5rem}
+.selectors{align-items:end}
+#status{color:var(--rose)}
+.actions{flex-wrap:wrap}
