@@ -443,3 +443,17 @@ nav.open,dialog,#guide,dialog .close,.save,input,select,textarea,.skip:focus{bac
   .part-text{min-height:51px;align-content:center}
 }
 @media(prefers-reduced-motion:reduce){.interactive .mouse-stage{position:relative;top:0}}
+@media(max-width:1150px){
+  body:has(.viewer-visible) #chat-toggle[aria-expanded=false]:not(:focus){visibility:hidden;pointer-events:none}
+}
+@media(max-width:700px){
+  .part-text{min-height:58px}
+  .mouse-stage .hero-content{flex-shrink:0}
+}
+@media(max-width:700px) and (max-height:730px){
+  .interactive .hero-content{padding-top:14px}
+  .interactive .eyebrow{display:none}
+  .interactive .hero-content p{margin:8px auto 10px;font-size:.9rem}
+  .interactive .gear-hop{margin-top:8px}
+  #viewer{height:clamp(320px,55svh,400px)}
+}

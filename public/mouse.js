@@ -283,6 +283,13 @@
     const top=home.getBoundingClientRect().top-$('#navbar').offsetHeight;
     if(!motion.matches&&!(top>=0&&progress===0)&&!(top<=-travel&&progress===1))schedule();
   },{passive:true});
+  // Keep the floating guide clear of the layer buttons on small screens.
+  if ('IntersectionObserver' in window) {
+    const visibility=new IntersectionObserver(([entry])=>{
+      home.classList.toggle('viewer-visible',entry.isIntersecting);
+    });
+    visibility.observe(viewer);
+  }
   addEventListener('resize',layout);
   motion.addEventListener('change',layout);
   document.fonts.ready.then(layout);
