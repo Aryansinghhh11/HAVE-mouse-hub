@@ -384,3 +384,54 @@ dialog,#guide{box-shadow:0 25px 80px #31186828}
   .card:has(.view:hover) .photo{transform:translateY(-4px);box-shadow:0 12px 24px #684bb51a}
 }
 @media(forced-colors:active){h1 span{color:CanvasText}}
+
+/* Night blue */
+:root{
+  color-scheme:dark;--ink:#bed2ff;--sub:#9dabef;--rose:#92a1ff;--pink:#353577;
+  --line:#30376b;--tint:#161d4e;
+  --iris:linear-gradient(115deg,#174fce,#4635ca 80%);
+  --mesh:radial-gradient(#899eff55 .7px,transparent 1px) 0 0/6px 6px
+}
+body,footer{background:#090e30}
+.tone-map{position:absolute;pointer-events:none}
+#navbar,nav.open{background:#0a1035f5;border-color:#303775}
+.logo{mix-blend-mode:screen}
+.logo img{filter:grayscale(1) contrast(1.8) brightness(.82) sepia(1) hue-rotate(190deg) saturate(3)}
+nav a[aria-current]{text-decoration-color:#627aff}
+.saved b,.eyebrow,.gear-hop,.feature-text .eyebrow{color:#9bb6ff}
+.hero{background:radial-gradient(ellipse at 62% 105%,#302088,transparent 60%),linear-gradient(115deg,#0c153d,#171753 51%,#202b88);border-color:#363996}
+.hero .studio{filter:url(#indigo-light)}
+.hero:after{opacity:.4}
+h1 span{background-image:linear-gradient(105deg,#9787ff,#768aff 48%,#54bcff)}
+h1 span:after,.hero-content:after{background:linear-gradient(135deg,#9990ff,#62c2ff)}
+.btn.primary,.spotlight .primary,.families button[aria-pressed=true],#chat-toggle,#chat-form button{
+  color:#d0e3ff;background:var(--iris);border:1px solid #6c7aff;box-shadow:0 5px 22px #263bdb4d
+}
+.btn.primary:hover,.spotlight .primary:hover,#chat-toggle:hover,#chat-form button:hover{background:#3532b9}
+.btn.secondary,.spotlight .secondary,.filters button,#prompts button{
+  color:var(--ink);background:#121949c9;border-color:#394685
+}
+.btn.secondary:hover,.spotlight .secondary:hover,.filters button:hover,#prompts button:hover,
+#total,.filters:not(.families) button[aria-pressed=true]{background:#242975;border-color:#6561dc;color:#b8ceff}
+.photo,.detail-head{background:linear-gradient(135deg,#585cc0,#639bef);border-color:#38459b;isolation:isolate}
+.photo img,.photo .product-image,.detail-head img,.detail-head .product-image{mix-blend-mode:multiply;filter:grayscale(1);background:transparent}
+.detail-head{background:#1a225b}
+.detail-head img,.detail-head .product-image,.pick img,.feature-image img{mix-blend-mode:normal;filter:grayscale(1) sepia(1) hue-rotate(192deg) saturate(4) brightness(.78)}
+.save,dialog .close,.skip:focus,#toast{background:#101743;color:var(--ink);border:1px solid #4452a9}
+.save[aria-pressed=true] svg,.saved[aria-pressed=true] svg,.rating svg{fill:#799cff;color:#799cff;stroke:#799cff}
+.blush,.spotlight{background:linear-gradient(120deg,#0b1a53,#1c1858 62%,#101843);color:var(--ink)}
+.feature-text p,.feature-text dt{color:var(--sub)}
+.feature-text dl{border-color:#444da2}
+dialog,#guide,input,textarea,select,select option,#search-bar{background-color:#101741;color:var(--ink);border-color:#404888}
+select{background-image:linear-gradient(45deg,transparent 50%,#9cbaff 50%),linear-gradient(135deg,#9cbaff 50%,transparent 50%);background-size:6px 6px;background-position:right 19px center,right 13px center;background-repeat:no-repeat}
+input::placeholder,textarea::placeholder{color:#94a4dc}
+#search-bar:focus-within{box-shadow:0 0 0 2px #7379ff}
+#messages p{background:#242e70}
+#messages .question{background:#362f85}
+dialog::backdrop{background:#060a28bf}
+:focus-visible{outline-color:#76bcff}
+@media(max-width:700px){.hero{background:linear-gradient(155deg,#0b143f,#241960 54%,#2b38a4)}}
+@media(prefers-reduced-motion:no-preference){
+  header .logo:after{background:linear-gradient(90deg,transparent,#899aff80,transparent)}
+  .card:has(.view:hover) .photo{box-shadow:0 10px 26px #373bc055}
+}
