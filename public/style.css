@@ -471,3 +471,18 @@ nav.open,dialog,#guide,dialog .close,.save,input,select,textarea,.skip:focus{bac
   .pick-label{font-size:1.18rem;margin-bottom:2px}
   #quick-picks{margin:20px 0 28px}
 }
+
+/* Hero ink stays below the copy and the rotatable mouse. */
+#pointer-ink{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict}
+#pointer-ink i{position:absolute;border-radius:50%;background:#a42a56;width:9px;height:9px;margin:-4.5px}
+#pointer-ink .ring{width:104px;height:104px;margin:-52px;border:2px solid #af315d;background:radial-gradient(transparent 54%,#dc5c8233)}
+#click-sound{position:absolute;z-index:3;top:18px;right:max(7%,50% - 660px);min-height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;border:1px solid #78304238;background:#fff9edcf;color:#713047;border-radius:40px;font:600 .82rem/1 DM,sans-serif}
+#click-sound svg{width:18px;height:18px}
+#click-sound b{min-width:2ch}
+#click-sound[aria-pressed=true]{background:#87314f;color:white}
+#click-sound[aria-pressed=true] .muted,#click-sound[aria-pressed=false] .playing{display:none}
+@media(max-width:700px){
+  #click-sound{top:auto;bottom:10px;left:5%;right:auto}
+  .interactive #viewer{padding-bottom:54px}
+}
+@media(prefers-reduced-motion:reduce){#pointer-ink{display:none}}
