@@ -15,6 +15,8 @@
   <script src="gear.js" defer></script>
   <script src="script.js?v=picks3" defer></script>
   <script src="mouse.js?v=spin6" defer></script>
+  <link rel="stylesheet" href="desk.css">
+  <script src="desk.js" defer></script>
   <script src="hero.js" defer></script>
 </head>
 <body>
@@ -34,7 +36,7 @@
   <div class="wrap top">
     <a class="logo" href="#home" aria-label="HAVE home"><img src="images/logo.jpg" alt="HAVE"></a>
     <nav id="nav" aria-label="Main">
-      <a href="#home" aria-current="location">Home</a><a href="#mice">Collection</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#host">Collaborate</a>
+      <a href="#home" aria-current="location">Home</a><a href="#mice">Collection</a><a href="#desk">Desk</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#host">Collaborate</a>
     </nav>
     <div class="utility">
       <button class="iconbtn" id="find" aria-label="Search the catalogue"><svg><use href="#i-search"/></svg></button>
@@ -82,6 +84,60 @@
     <div class="empty" id="empty" hidden><p id="empty-message"></p><button class="btn secondary" id="reset">Reset filters</button></div>
     <div class="more"><button class="btn secondary" id="more" hidden>Show more</button><span id="progress"></span></div>
     <noscript>Enable JavaScript to browse the collection and compare models.</noscript>
+  </section>
+  <section id="desk" aria-labelledby="desk-heading" hidden>
+    <div class="wrap section">
+      <div class="eyebrow">HAVE &nbsp; / &nbsp; Setup builder</div>
+      <h2 id="desk-heading">Build your desk</h2>
+      <p>Pick a mouse, a keyboard and a pair of headphones or IEMs.</p>
+      <div class="desk-layout">
+        <figure>
+          <div class="desk-scene">
+            <svg class="desk-art" viewBox="0 0 800 470" aria-hidden="true">
+              <defs>
+                <pattern id="wood" width="800" height="58" patternUnits="userSpaceOnUse">
+                  <path d="M-5 10Q120 28 245 12T530 10T830 15M-5 19Q120 35 245 19T530 18T830 22M-5 45Q180 29 350 43T805 34" stroke="#bb784d" opacity=".17"/>
+                </pattern>
+                <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5" stroke="#9f9471" opacity=".16"/></pattern>
+                <g id="leaf"><path d="M0 0Q-29-33 0-76Q31-48 0 0" fill="#839a72"/><path d="M0 0L0-61" fill="none"/></g>
+              </defs>
+              <rect width="800" height="470" fill="#f7d8b5"/><rect width="800" height="470" fill="url(#wood)"/>
+              <g stroke="#8c6550" stroke-width="2">
+                <rect x="36" y="102" width="728" height="330" rx="34" fill="#82533c" opacity=".22" stroke="none"/>
+                <rect x="36" y="94" width="728" height="330" rx="34" fill="#f8f2db"/>
+                <rect x="36" y="94" width="728" height="330" rx="34" fill="url(#weave)"/>
+                <rect x="45" y="103" width="710" height="312" rx="26" stroke-dasharray="5 5" stroke-width="1.5"/>
+                <path d="M356 0v44h88V0" fill="#bf9980"/>
+                <rect x="289" y="36" width="222" height="25" rx="12" fill="#f1e3d5"/>
+                <rect x="151" y="-28" width="498" height="53" rx="13" fill="#4b3635"/>
+                <path d="M169 14h461" stroke="#dbbca6"/>
+                <g transform="translate(700 46) rotate(22)">
+                  <circle cy="5" r="49" fill="#905037" opacity=".18" stroke="none"/>
+                  <circle r="47" fill="#e9a394"/><rect x="31" y="-8" width="21" height="16" rx="7" fill="#fff6e4"/>
+                  <circle r="35" fill="#fff6e4"/><circle r="27" fill="#754931"/>
+                  <path d="M-19 5Q-22-15-3-20" stroke="#eab789" stroke-width="3"/>
+                </g>
+              </g>
+              <g transform="translate(53 24)" stroke="#40573e" stroke-width="1.7">
+                <circle r="58" fill="#d19872"/>
+                <use href="#leaf" transform="rotate(58)"/><use href="#leaf" transform="rotate(107)"/><use href="#leaf" transform="rotate(157)"/><use href="#leaf" transform="rotate(209)"/><use href="#leaf" transform="rotate(265)"/>
+                <use href="#leaf" transform="rotate(133) scale(.72)"/><use href="#leaf" transform="rotate(186) scale(.64)"/>
+              </g>
+              <text x="400" y="394" fill="#82685b" stroke="none" font-family="Fraunces,serif" font-weight="750" font-size="19" text-anchor="middle" letter-spacing="4">HAVE</text>
+            </svg>
+            <div class="desk-slot desk-audio"></div><div class="desk-slot desk-keys"></div><div class="desk-slot desk-mouse"></div>
+          </div>
+          <figcaption>Illustrated layout · Products are not shown to scale.</figcaption>
+        </figure>
+        <div class="desk-options">
+          <div id="desk-fields"></div>
+          <div class="desk-summary" role="status" aria-atomic="true">
+            <div><span id="desk-label"></span><strong id="desk-price"></strong></div>
+            <p id="desk-note"></p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   <section id="spotlight" class="spotlight" aria-label="Featured mouse">
     <div class="wrap feature-row">
