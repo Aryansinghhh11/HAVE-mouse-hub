@@ -13,11 +13,13 @@
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="catalogue.js" defer></script>
   <script src="gear.js" defer></script>
-  <script src="script.js?v=picks3" defer></script>
+  <script src="script.js?v=quiz1" defer></script>
   <script src="mouse.js?v=spin6" defer></script>
   <link rel="stylesheet" href="desk.css">
   <script src="desk.js" defer></script>
   <script src="hero.js" defer></script>
+  <link rel="stylesheet" href="quiz.css">
+  <script src="quiz.js" defer></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +38,7 @@
   <div class="wrap top">
     <a class="logo" href="#home" aria-label="HAVE home"><img src="images/logo.jpg" alt="HAVE"></a>
     <nav id="nav" aria-label="Main">
-      <a href="#home" aria-current="location">Home</a><a href="#mice">Collection</a><a href="#desk">Desk</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#host">Collaborate</a>
+      <a href="#home" aria-current="location">Home</a><a href="#mice">Collection</a><a href="#desk">Desk</a><a href="#quiz">Quiz</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#host">Collaborate</a>
     </nav>
     <div class="utility">
       <button class="iconbtn" id="find" aria-label="Search the catalogue"><svg><use href="#i-search"/></svg></button>
@@ -137,6 +139,17 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="quiz" aria-labelledby="quiz-title" hidden>
+    <div class="wrap section quiz-layout">
+      <div class="quiz-copy">
+        <div class="eyebrow">HAVE &nbsp; / &nbsp; Personality quiz</div>
+        <h2 id="quiz-title">What’s your desk personality?</h2>
+        <p id="quiz-intro">Five questions. Three gear picks. One card to share.</p>
+        <div id="quiz-stage"></div>
+      </div>
+      <div class="quiz-art" aria-hidden="true"><canvas width="1080" height="1350"></canvas></div>
     </div>
   </section>
   <section id="spotlight" class="spotlight" aria-label="Featured mouse">

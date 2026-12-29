@@ -250,6 +250,13 @@
   const dialog = $('#detail');
   $('#detail .close').onclick = () => dialog.close();
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  $('#quiz')?.addEventListener('click', event => {
+    const match = event.target.closest('[data-quiz-model]');
+    if (match) {
+      const model = byId(match.dataset.quizModel);
+      if (model) openDetail(model);
+    }
+  });
   function openDetail(m) {
     const header = node('div','detail-head');
     const desc = node('div');
