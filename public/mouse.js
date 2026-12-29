@@ -5,7 +5,7 @@
   const reset = viewer.querySelector('.rotate-back');
   const photos = Array.from(viewer.querySelectorAll('.viper'));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const ready = photo => photo.complete && photo.naturalWidth > 0;
+  const ready = pose => pose.firstElementChild.complete && pose.firstElementChild.naturalWidth > 0;
   let pose = 0, active = 0, drag = null;
 
   function show(position) {
@@ -22,7 +22,7 @@
     reset.hidden = pose === 0;
   }
 
-  photos.forEach(photo => photo.addEventListener('load', () => show(pose)));
+  photos.forEach(photo => photo.firstElementChild.addEventListener('load', () => show(pose)));
   reset.onclick = () => show(0);
   control.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
