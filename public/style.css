@@ -396,7 +396,7 @@ body,footer{background:#090e30}
 .tone-map{position:absolute;pointer-events:none}
 #navbar,nav.open{background:#0a1035f5;border-color:#303775}
 .logo{mix-blend-mode:screen}
-.logo img{filter:grayscale(1) contrast(1.8) brightness(.82) sepia(1) hue-rotate(190deg) saturate(3)}
+.logo img{filter:grayscale(1) contrast(1.8) url(#indigo-light)}
 nav a[aria-current]{text-decoration-color:#627aff}
 .saved b,.eyebrow,.gear-hop,.feature-text .eyebrow{color:#9bb6ff}
 .hero{background:radial-gradient(ellipse at 62% 105%,#302088,transparent 60%),linear-gradient(115deg,#0c153d,#171753 51%,#202b88);border-color:#363996}
@@ -416,7 +416,7 @@ h1 span:after,.hero-content:after{background:linear-gradient(135deg,#9990ff,#62c
 .photo,.detail-head{background:linear-gradient(135deg,#585cc0,#639bef);border-color:#38459b;isolation:isolate}
 .photo img,.photo .product-image,.detail-head img,.detail-head .product-image{mix-blend-mode:multiply;filter:grayscale(1);background:transparent}
 .detail-head{background:#1a225b}
-.detail-head img,.detail-head .product-image,.pick img,.feature-image img{mix-blend-mode:normal;filter:grayscale(1) sepia(1) hue-rotate(192deg) saturate(4) brightness(.78)}
+.detail-head img,.detail-head .product-image,.pick img,.feature-image img{mix-blend-mode:normal;filter:grayscale(1) brightness(1.05) url(#indigo-light)}
 .save,dialog .close,.skip:focus,#toast{background:#101743;color:var(--ink);border:1px solid #4452a9}
 .save[aria-pressed=true] svg,.saved[aria-pressed=true] svg,.rating svg{fill:#799cff;color:#799cff;stroke:#799cff}
 .blush,.spotlight{background:linear-gradient(120deg,#0b1a53,#1c1858 62%,#101843);color:var(--ink)}
@@ -435,3 +435,4 @@ dialog::backdrop{background:#060a28bf}
   header .logo:after{background:linear-gradient(90deg,transparent,#899aff80,transparent)}
   .card:has(.view:hover) .photo{box-shadow:0 10px 26px #373bc055}
 }
+
