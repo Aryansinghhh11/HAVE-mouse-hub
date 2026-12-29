@@ -7,8 +7,8 @@
   const {sin,cos,PI,sqrt,abs,min,max,pow,hypot} = Math, tau=2*PI;
   const clamp=x=>max(0,min(1,x));
   const smooth=x=>clamp(x)**2*(3-2*clamp(x));
-  const shell=0xffede1, rim=0xc77681, seam=0x682d44, pink=0xf599ab, metal=0xffca99;
-  const board=0x79314f, chip=0x302238, gold=0xffbb6c, ivory=0xffe7cb;
+  const shell=0x303138, rim=0x191a20, seam=0x090910, rubber=0x25262a, metal=0x71727a;
+  const board=0x163734, chip=0x17191f, gold=0xc79954, ivory=0xbfc1bc;
   const vertices=[], triangles=[];
   // Each parametric patch has independent normals along its hard edges.
   function surface(group,color,nu,nv,pos,gloss=.16) {
@@ -40,8 +40,8 @@
     surface(g,col,N,1,(u,v)=>point(r*cos(tau*u),h*(v-.5),r*sin(tau*u)),.32);
     for(const sign of [-1,1])surface(g,col,N,1,(u,v)=>point((.001+.999*v)*r*cos(tau*u),sign*h/2,(.001+.999*v)*r*sin(tau*u)));
   }
-  const W=z=>sqrt(max(.00000001,1-pow(z/1.86,4)))*(.89+.075*sin(2.65*z-.8)+.046*z);
-  const H=z=>edge(z)+(.905+.19*z)*sqrt(max(0,1-(z/1.86)**2));
+  const W=z=>sqrt(max(.00000001,1-pow(z/1.86,4)))*(.92+.067*sin(2.65*z-.8)+.022*z);
+  const H=z=>edge(z)+(.874+.212*z)*sqrt(max(0,1-(z/1.86)**2));
   const edge=z=>.27+.025*cos(z*3);
   // Lower chassis, rubber strip and polished trim.
   function deck(g,col,scale,y,h){
@@ -53,7 +53,7 @@
   deck(0,seam,.94,0,.064);
   deck(0,rim,.988,.064,.12);
   deck(0,metal,.992,.184,.026);
-  deck(0,0xb05570,.965,.21,.052);
+  deck(0,0x121318,.965,.21,.052);
   for(const x of [-.53,.53])for(const z of [-1.16,1.16]){
     tube(0,rim,x,.31,z,.094,.12);
     tube(0,metal,x,.373,z,.055,.018,false,12);
@@ -79,15 +79,15 @@
   }
   box(2,chip,0,.515,.016,.39,.105,.426);
   tube(2,metal,-.126,.57,-.11,.023,.01,false,8);
-  box(2,0xb36c79,0,.552,.795,.83,.185,.78);
-  box(2,0xf4bdba,0,.64,.795,.79,.061,.73);
+  box(2,0x35373c,0,.552,.795,.83,.185,.78);
+  box(2,0x85888e,0,.64,.795,.79,.061,.73);
   for(const z of [.55,1.05])box(2,seam,0,.67,z,.81,.027,.064);
   box(2,chip,0,.5,-1.32,.3,.094,.18);
   // Tactile micro-switches and a ridged rubber wheel on an axle.
   for(const s of [-1,1]){
-    box(7,chip,s*.347,.54,-.99,.224,.167,.44);
-    box(7,ivory,s*.347,.632,-.99,.227,.042,.44);
-    box(7,pink,s*.347,.685,-1.04,.117,.065,.126);
+    box(7,chip,s*.347,.535,-.965,.215,.161,.40);
+    box(7,ivory,s*.347,.62,-.965,.217,.039,.40);
+    box(7,0x6ec79c,s*.347,.662,-1.015,.10,.045,.126);
     box(3,seam,s*.173,.60,-.91,.058,.30,.22);
   }
   tube(3,metal,0,.774,-.91,.057,.49,true);
@@ -97,7 +97,7 @@
     tube(3,seam,s*.148,.774,-.91,.172,.02,true);
     tube(3,metal,s*.165,.774,-.91,.065,.025,true);
   }
-  surface(3,pink,160,8,(u,v)=>{
+  surface(3,rubber,160,8,(u,v)=>{
     const r=.329+.009*cos(40*tau*u)+.014*sin(PI*v);
     return [(v-.5)*.248,.774+r*cos(tau*u),-.91+r*sin(tau*u)];
   },.26);
@@ -121,23 +121,11 @@
   for(const z of [.12,.66]){
     const w=W(z);
     box(4,seam,-w*.972,.524,z,.092,.145,.466);
-    box(4,pink,-w*.993,.542,z,.108,.115,.432);
+    box(4,0x393a42,-w*.993,.542,z,.108,.115,.432);
   }
 
-  // Inlaid monogram on the curved palm rest.
-  function inlay(x0,z0,x1,z1,thickness) {
-    const len=hypot(x1-x0,z1-z0);
-    surface(4,0xb05970,14,2,(u,v)=>{
-      const x=x0+(x1-x0)*u+(z1-z0)*(v-.5)*thickness/len;
-      const z=z0+(z1-z0)*u-(x1-x0)*(v-.5)*thickness/len;
-      return [x,edge(z)+(H(z)-edge(z))*sqrt(1-(x/W(z))**2)+.004,z];
-    });
-  }
-  for(const s of [-1,1]){
-    inlay(.115*s,.785,.115*s,1.115,.043);
-    for(const z of [.785,1.115])inlay(.062*s,z,.17*s,z,.018);
-  }
-  inlay(-.115,.944,.115,.944,.024);
+  // Narrow status light between the button panels.
+  box(5,0x79d83c,0,H(-.392)+.002,-.392,.074,.015,.023);
   // A depth buffer keeps the parts correctly occluded at every viewing angle.
   // Render only when the rotation, size or scroll position changes.
   const projected=new Float32Array(vertices.length*6), faces=new Uint16Array(triangles);
@@ -150,7 +138,7 @@
     const rgb=frame.data;
     rgb.fill(0);depth.fill(-10000);
     const open=smooth(t),lift=smooth(t/.38),wheel=smooth((t-.23)/.44),pcb=smooth((t-.52)/.48);
-    const yaw=.73+open*.29+rotation,elev=.67-.34*open;
+    const yaw=.695+open*.325+rotation,elev=.76-.43*open;
     const C=cos(yaw),S=sin(yaw),A=cos(elev),B=sin(elev);
     const offsets=[0,.21*pcb,.99*pcb,1.04*wheel+.99*pcb,1.19*lift+1.04*wheel+.99*pcb,1.32*lift+1.04*wheel+.99*pcb,1.32*lift+1.04*wheel+.99*pcb];
     let x0=100,x1=-100,y0=100,y1=-100;
@@ -168,12 +156,15 @@
       const key=max(0,-.54*nx+.77*ny+.34*nz);
       const edgeLight=pow(1-nz,3);
       const shine=p[9]*pow(max(0,-.325*nx+.469*ny+.819*nz),29);
-      const light=.60+.44*key+.055*max(0,nx)+.10*edgeLight;
+      const matte=p[6]===48&&p[7]===49;
+      const light=matte ? .29+.53*key+.17*max(0,nx)+.24*edgeLight
+                        : .46+.52*key+.065*max(0,nx)+.13*edgeLight;
       const shadow=g===0?.82+.18*pcb:g===2?.9+.10*wheel:1;
-      const glint=shine*214+edgeLight*27;
-      projected[k+3]=min(255,p[6]*light*shadow+glint+7);
-      projected[k+4]=min(255,p[7]*(light-.08*(1-key))*shadow+glint);
-      projected[k+5]=min(255,p[8]*(light-.025*(1-key))*shadow+glint+3);
+      const strip=pow(max(0,.64*nx+.66*ny+.39*nz),13);
+      const glint=matte ? shine*55+strip*17+edgeLight*14 : shine*117+edgeLight*12;
+      projected[k+3]=min(255,p[6]*light*shadow+glint);
+      projected[k+4]=min(255,p[7]*(light-.015*(1-key))*shadow+glint);
+      projected[k+5]=min(255,p[8]*(light+.02*(1-key))*shadow+glint+3);
     }
     const scale=min(w*.9/max(3.65,x1-x0),h*.88/max(2.56,y1-y0));
     const dx=w*.5-scale*(x0+x1)/2,dy=h*(.47+.03*open)-scale*(y0+y1)/2;
@@ -206,34 +197,39 @@
         }
       }
     }
+    // Fine, low-contrast surface grain and occlusion at seams.
+    const radius=max(1,Math.round(scale*.028));
+    for(let y=radius;y<h-radius;y++)for(let x=radius;x<w-radius;x++){
+      const i=y*w+x,n=i*4;
+      if(!rgb[n+3]) continue;
+      const z=depth[i]+.036,dy=radius*w;
+      const ao=(depth[i-radius]>z)+(depth[i+radius]>z)+(depth[i-dy]>z)+(depth[i+dy]>z);
+      let hash=Math.imul(i,0x45d9f3b);
+      hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
+      const grain=((hash&255)/255-.5)*7;
+      for(let c=n;c<n+3;c++)rgb[c]=rgb[c]*(1-.095*ao)+grain;
+    }
     ctx.putImageData(frame,0,0);
   }
   const home=$('#home'),stage=$('.mouse-stage'),viewer=$('#viewer');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const captions=[
-    ['Scroll to look inside','Drag to rotate the 3D concept mouse.'],
-    ['01  /  Shell & buttons','The split buttons press the switches below.'],
-    ['02  /  Wheel & switches','The wheel turns an encoder as you scroll.'],
-    ['03  /  Circuit board & battery','The controller reads clicks and movement.'],
-    ['04  /  Optical sensor','The lens helps track motion across your desk.']
-  ];
+  const photo=$('.viper'),reset=$('.rotate-back');
+  let missing=false;
+  photo.addEventListener('error',()=>{missing=true;schedule()});
   let angle=0,manual=0,progress=0,step=-1,travel=0,raf=0,settle;
   function draw(final=false){
     raf=0;
     const t=progress=motion.matches?manual:clamp(($('#navbar').offsetHeight-home.getBoundingClientRect().top)/travel);
-    const current=Math.round(t*4);
-    if(current!==step){
-      step=current;
-      $('#partName').textContent=step===0&&motion.matches?'3D concept mouse':captions[step][0];
-      $('#partInfo').textContent=step===0&&motion.matches?'Use the arrows to explore each layer.':captions[step][1];
-      $('#prevPart').disabled=step===0;
-      $('#nextPart').disabled=step===4;
-    }
-    $('.part-progress i').style.transform='scaleX('+(.05+.95*t)+')';
+    step=Math.round(t*4);
+    const blend=missing||(photo.complete&&!photo.naturalWidth)?1:smooth(max(t/.10,abs(angle)/.17));
+    photo.style.opacity=1-blend;
+    canvas.style.opacity=blend;
+    reset.hidden=abs(angle)<.001;
+    if(!blend){clearTimeout(settle);return}
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
     const ratio=final?min(devicePixelRatio*1.4,1250/max(w,h)):min(1.25,510/max(w,h));
-    render(t,angle,Math.round(w*ratio),Math.round(h*ratio));
+    render(clamp((t-.06)/.94),angle,Math.round(w*ratio),Math.round(h*ratio));
     clearTimeout(settle);
     if(!final)settle=setTimeout(()=>draw(true),140);
   }
@@ -252,8 +248,6 @@
     if(motion.matches)draw(true);
     else window.scrollTo({top:window.scrollY+home.getBoundingClientRect().top-$('#navbar').offsetHeight+manual*travel,behavior:'smooth'});
   }
-  $('#prevPart').onclick = ()=>go(step-1);
-  $('#nextPart').onclick = ()=>go(step+1);
   $('.rotate-back').onclick = ()=>{angle=0;schedule()};
   let drag=null;
   canvas.onpointerdown=e=>{
@@ -265,6 +259,9 @@
     if(!drag||drag.id!==e.pointerId)return;
     angle=drag.yaw+(e.clientX-drag.start)*tau/canvas.clientWidth;
     schedule();
+  };
+  canvas.onpointerup=e=>{
+    if(drag&&e.pointerId===drag.id&&abs(e.clientX-drag.start)<5&&motion.matches)go(step===4?0:step+1);
   };
   canvas.onlostpointercapture=()=>{drag=null};
   canvas.onkeydown=e=>{
@@ -283,13 +280,6 @@
     const top=home.getBoundingClientRect().top-$('#navbar').offsetHeight;
     if(!motion.matches&&!(top>=0&&progress===0)&&!(top<=-travel&&progress===1))schedule();
   },{passive:true});
-  // Keep the floating guide clear of the layer buttons on small screens.
-  if ('IntersectionObserver' in window) {
-    const visibility=new IntersectionObserver(([entry])=>{
-      home.classList.toggle('viewer-visible',entry.isIntersecting);
-    },{rootMargin:'-84px 0px 0px 0px'});
-    visibility.observe(viewer);
-  }
   addEventListener('resize',layout);
   motion.addEventListener('change',layout);
   document.fonts.ready.then(layout);
