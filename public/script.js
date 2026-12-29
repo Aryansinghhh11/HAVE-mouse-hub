@@ -128,7 +128,28 @@
     item.append(figure,saveButton(m),meta,heading,node('p','mini',m.summary || (m.weight + " · " + m.connection)),price);
     return item;
   }
+  const shortcuts = $('#quick-picks');
+  const quickItems = node('div','pick-list');
+  for (const [id,label,why] of [
+    [17,'Budget','Wired USB keeps costs down and skips charging.'],
+    [4,'Gaming','A 54 g wireless mouse for quick flicks.'],
+    [3,'Work','Quiet clicks and a sculpted right-hand grip.']
+  ]) {
+    const m = byId(id);
+    if (!m) continue;
+    const button = node('button','quick-choice');
+    button.type = 'button';
+    const title = node('span','pick-label',label);
+    const arrow = node('span','','↗');
+    arrow.setAttribute('aria-hidden','true');
+    title.append(arrow);
+    button.append(title,node('strong','',m.name+' · '+m.price),node('span','pick-reason',why));
+    button.onclick = () => openDetail(m);
+    quickItems.append(button);
+  }
+  shortcuts.append(quickItems);
   function render() {
+    shortcuts.hidden = !quickItems.childElementCount || family !== 'Mice' || savedOnly || category !== 'all' || !$("#search-bar").hidden;
     $('#mouse-filters').hidden = family !== 'Mice';
     all('[data-family]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.family===family)));
     const query = normalize(search.value.trim());
