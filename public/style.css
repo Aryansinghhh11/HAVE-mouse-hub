@@ -325,14 +325,23 @@ nav a[aria-current]{text-decoration:underline;text-decoration-color:#df6787;text
 .hero-content{padding-block:clamp(40px,4vw,70px)}
 .eyebrow,.brand,.meta>span:first-child,#total{font-family:DM,Arial,sans-serif}
 .eyebrow{font-weight:700;letter-spacing:.15em;color:#9a4357}
-h1{font-weight:620;line-height:1;letter-spacing:-.073em}
-h1 span{
-  display:inline-block;position:relative;font:italic 400 1.32em/.95 Instrument,Georgia,serif;
-  letter-spacing:-.04em;padding:0 .13em .07em .06em;margin:0 -.13em -.07em -.06em;
-  background:linear-gradient(105deg,#a62449 10%,#c83760 53%,#dd5676 90%);
-  background-clip:text;-webkit-background-clip:text;color:transparent
+@font-face{
+  font-family:Fraunces;
+  src:url("fonts/fraunces-variable.ttf") format("truetype");
+  font-weight:100 900;
+  font-display:swap;
 }
-h1 span:after,.hero-content:after{
+h1{
+  font-family:Fraunces,Georgia,serif;
+  font-weight:760;
+  font-variation-settings:"SOFT" 96,"WONK" 1,"opsz" 72;
+  line-height:.98;
+  letter-spacing:-.035em;
+  word-spacing:0;
+  color:#000;
+}
+h1 span{color:inherit;white-space:nowrap}
+.hero-content:after{
   content:"";display:block;position:absolute;width:.23em;aspect-ratio:1;
   top:15%;right:-.23em;background:linear-gradient(140deg,#ff9baf,#c13d62);
   clip-path:polygon(50% 0,60% 34%,68% 41%,100% 50%,68% 59%,60% 66%,50% 100%,40% 66%,32% 59%,0 50%,32% 41%,40% 34%);
@@ -376,7 +385,7 @@ dialog,#guide{box-shadow:0 25px 80px #77344528}
   .hero-content p,.card:nth-child(4n+2){animation-delay:60ms}
   .hero-content .actions,.card:nth-child(4n+3){animation-delay:110ms}
   .gear-hop,.card:nth-child(4n){animation-delay:155ms}
-  h1 span:after,.hero-content:after{animation:shimmer-star 2.2s ease-in-out 2}
+  .hero-content:after{animation:shimmer-star 2.2s ease-in-out 2}
   .hero-content:after{animation-delay:.45s}
   .save[aria-pressed=true] svg{animation:heart-beat .34s ease-out}
   .photo,.btn,.filters button{transition:transform .26s ease,box-shadow .26s ease,background-color .26s}
@@ -424,9 +433,9 @@ nav.open,dialog,#guide,dialog .close,.save,input,select,textarea,.skip:focus{bac
 @media(max-width:700px){
   .interactive .mouse-stage{height:auto;display:flex;flex-direction:column;align-items:center}
   .interactive .hero-content{margin:0;padding:24px 0 0}
-  .interactive .hero-content h1{font-size:clamp(44px,11vw,68px)}
+  .interactive .hero-content h1{font-size:min(11vw,68px)}
   .interactive h1 br{display:none}
-  .interactive h1 span{margin-left:.14em}
+  .interactive h1 span{margin-left:.2em}
   .interactive .eyebrow{margin-bottom:10px}
   .interactive .hero p{margin:12px auto}
   .interactive .gear-hop{margin-top:12px}
