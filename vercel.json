@@ -3,20 +3,59 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/mice", "destination": "/catalogue.json" }
+    {
+      "source": "/api/mice",
+      "destination": "/catalogue.json"
+    },
+    {
+      "source": "/images/gear-105.jpg",
+      "destination": "https://www.headphonezone.in/cdn/shop/files/Headphone-Zone-Fiio-JD1-Gaming-Gallary-05.jpg?v=1793007699&width=500"
+    },
+    {
+      "source": "/images/gear-122.jpg",
+      "destination": "https://www.headphonezone.in/cdn/shop/files/Headphone-Zone-Moondrop-Position-Black-Gallary-01.jpg?v=1793684226&width=500"
+    },
+    {
+      "source": "/images/gear-125.jpg",
+      "destination": "https://www.headphonezone.in/cdn/shop/files/Headphone-Zone-EPZ-G10-Pro-Nebula-Grey-3.5mm-Gallary-01.jpg?v=1796388958&width=500"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; worker-src 'none'"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
       ]
     }
   ]

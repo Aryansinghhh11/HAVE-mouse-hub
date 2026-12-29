@@ -3,7 +3,10 @@
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const mice = window.HAVE_CATALOGUE || [];
-  const byId = id => mice.find(m => m.id === Number(id));
+  const products = [...mice,...(window.HAVE_GEAR || [])];
+  const type = m => m.family || 'Mice';
+  let family = 'Mice';
+  const byId = id => products.find(m => m.id === Number(id));
   const fullName = m => m.name.startsWith(m.brand + ' ') ? m.name : m.brand + ' ' + m.name;
   const normalize = s => s.toLowerCase().replace(/[\s._-]+/g, '');
   const specs = [
@@ -11,6 +14,12 @@
     ['Battery life','battery'],['Shape','shape'],['Switches','switches'],
     ['Polling rate','pollingRate'],['Mouse feet','feet']
   ];
+  function fields(m) {
+    if (!m.family) return specs;
+    return m.family === 'Keyboards'
+      ? [['Layout','layout'],['Switch type','switches'],['Connection','connection'],['Lighting','light']]
+      : [['Fit','fit'],['Driver','driver'],['Tuning','tone'],['Connection','connection']];
+  }
   function node(tag, cls, value) {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -33,6 +42,10 @@
     img.width = 1024;
     img.height = 1024;
     if (/^images\/[a-zA-Z0-9_-]+\.(png|webp|jpe?g|avif)$/i.test(m.image)) img.src = m.image;
+    if (m.family) {
+      img.className = 'product-image';
+      img.addEventListener('error', () => img.replaceWith(node('span','missing',fullName(m))),{once:true});
+    }
     return img;
   }
   const menu = $('#menu');
@@ -104,7 +117,7 @@
     const rating = node('span','rating');
     rating.append(icon('star'), String(m.rating));
     rating.setAttribute('aria-label', m.rating + ' out of 5');
-    meta.append(node('span','',m.brand), rating);
+    meta.append(node('span','',m.brand), m.rating ? rating : node('span','',m.family));
     const heading = node('h3');
     const link = node('button','view',m.name);
     link.setAttribute('aria-label','View ' + fullName(m));
@@ -112,20 +125,22 @@
     heading.append(link);
     const price = node('div','price',m.price);
     price.append(node('span','','View details'));
-    item.append(figure,saveButton(m),meta,heading,node('p','mini',m.weight + ' · ' + m.connection),price);
+    item.append(figure,saveButton(m),meta,heading,node('p','mini',m.summary || (m.weight + " · " + m.connection)),price);
     return item;
   }
   function render() {
+    $('#mouse-filters').hidden = family !== 'Mice';
+    all('[data-family]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.family===family)));
     const query = normalize(search.value.trim());
-    const results = mice.filter(m => (!savedOnly || saved.has(m.id)) &&
+    const results = products.filter(m => (family === "All" || family === type(m)) && (!savedOnly || saved.has(m.id)) &&
       (category === 'all' || category === m.category) &&
-      normalize([fullName(m),m.sensor,m.category,m.connection].join(' ')).includes(query));
+      normalize([fullName(m),type(m),m.sensor,m.category,m.connection,m.summary,m.switches,m.tone,m.driver,m.light].join(' ')).includes(query));
     const visible = results.slice(0,limit);
     $('#grid').replaceChildren(...visible.map(card));
-    $('#collection-title').textContent = savedOnly ? 'Saved mice' : 'The collection';
+    $('#collection-title').textContent = savedOnly ? 'Saved' : family === 'All' ? 'The collection' : family;
     $('#empty').hidden = !!visible.length;
     $('#empty-message').textContent = !mice.length ? 'The catalogue could not load. Please reload the page.' :
-      savedOnly && !saved.size ? 'Tap a heart to save a mouse on this device.' : 'No mice match these filters.';
+      savedOnly && !saved.size ? 'Tap a heart to save a product on this device.' : 'No products match these filters.';
     $('#more').hidden = visible.length >= results.length;
     $('#progress').textContent = results.length ? visible.length + ' of ' + results.length + ' models' : '';
     $('#total').textContent = results.length;
@@ -134,7 +149,7 @@
     syncSaved();
   }
   function browse(only = false, showSearch = false) {
-    savedOnly = only;
+    family = only || showSearch ? 'All' : 'Mice'; savedOnly = only;
     category = 'all';
     search.value = '';
     $('#search-bar').hidden = !showSearch;
@@ -142,7 +157,18 @@
     render();
   }
   all('[data-cat]').forEach(b => { b.onclick = () => { category = b.dataset.cat; limit = 8; render(); }; });
-  all('a[href="#mice"]').forEach(a => { a.onclick = () => browse(); });
+  function changeFamily(value) {
+    family = value;
+    category = 'all';
+    limit = 8;
+    if (family !== 'All' && kind.value !== family) { kind.value = family; populate(); }
+    render();
+  }
+  all('[data-family]').forEach(btn => btn.addEventListener('click',()=>changeFamily(btn.dataset.family)));
+  all('a[href="#mice"]').forEach(a => { a.onclick = () => {
+    browse();
+    changeFamily(a.hasAttribute('data-open-gear') ? 'Headphones' : 'Mice');
+  }; });
   $('#more').onclick = () => {
     const firstNew = limit;
     limit += 8;
@@ -160,16 +186,22 @@
   $('#reset').onclick = () => browse();
 
   const [a,b] = [$('#compare-a'),$('#compare-b')];
-  for (const select of [a,b]) {
-    select.add(new Option('Select a mouse',''));
-    for (const m of mice) select.add(new Option(fullName(m), String(m.id)));
-    select.onchange = compare;
+  const kind = $('#kind');
+  function populate() {
+    const list = products.filter(m=>type(m)===kind.value);
+    for (const select of [a,b]) {
+      select.replaceChildren(new Option('Select a model',''));
+      for (const m of list) select.add(new Option(fullName(m),String(m.id)));
+      select.onchange=compare;
+    }
+    if (list.length>1) {
+      a.value=list[0].id;
+      b.value=list[1].id;
+    }
+    compare();
   }
-  if (mice.length >= 2) {
-    a.value = mice[0].id;
-    b.value = (byId(4) || mice[1]).id;
-    if (a.value === b.value) b.value = mice[1].id;
-  }
+  kind.onchange=populate;
+  populate();
   function compare() {
     const left = byId(a.value), right = byId(b.value);
     const target = $('#comparison');
@@ -185,12 +217,12 @@
       tr.append(head);
     }
     const body = table.createTBody();
-    for (const [label,field] of [['Price','price'],...specs,['Rating','rating']]) {
+    for (const [label,field] of [['Price','price'],...fields(left),...((left.rating || right.rating) ? [['Rating','rating']] : [])]) {
       const row = body.insertRow();
       const head = node('th','',label);
       head.scope = 'row';
       row.append(head);
-      for (const m of [left,right]) row.insertCell().textContent = (m[field] || '—') + (field === 'rating' ? ' / 5' : '');
+      for (const m of [left,right]) row.insertCell().textContent = (m[field] || '—') + (field === 'rating' && m.rating ? ' / 5' : '');
     }
     target.replaceChildren(table);
   }
@@ -202,11 +234,11 @@
     const desc = node('div');
     const name = node('h2','',m.name);
     name.id = 'model';
-    desc.append(node('span','brand',m.brand), name, node('strong','',m.price + '  ·  ' + m.rating + ' / 5'));
+    desc.append(node('span','brand',m.brand), name, node('strong','',m.price + (m.rating ? ' · ' + m.rating + ' / 5' : '')));
     header.append(photo(m),desc);
     const body = node('div','details');
     const dl = node('dl');
-    for (const [title, field] of specs) {
+    for (const [title, field] of fields(m)) {
       const spec = node('div');
       spec.append(node('dt','',title),node('dd','',m[field] || '—'));
       dl.append(spec);
@@ -221,6 +253,7 @@
     const buttons = node('div','actions');
     const choose = node('button','btn primary','Compare');
     choose.onclick = () => {
+      if (kind.value !== type(m)) { kind.value = type(m); populate(); }
       if (b.value === String(m.id)) b.value = a.value;
       a.value = m.id;
       if (a.value === b.value) b.value = '';
@@ -363,12 +396,4 @@
   compare();
 })();
 
-const gearButtons = document.querySelectorAll('#gear button[aria-controls]');
-for (const button of gearButtons) {
-  button.addEventListener('click', () => {
-    for (const option of gearButtons) {
-      option.setAttribute('aria-pressed', String(option === button));
-      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
-    }
-  });
-}
+

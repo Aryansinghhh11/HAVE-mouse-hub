@@ -20,4 +20,4 @@ The contact form uses the existing FormSubmit recipient. It may need activation 
 
 ## Gear guide
 
-The Gear section in public/index.html lists headphones, in-ear monitors and keyboards. Update its retailer links and reference prices manually. The guide uses original category icons. It loads no retailer scripts or remote images. Mouse search, saved items and comparison apply only to the mouse collection.
+The collection, search, detail dialog, favourites and comparison use public/gear.js alongside the original mouse data. Keep IDs stable. Audio prices and ratings are snapshots from Headphone Zone. Keyboard prices are indicative Indian listings. The mouse finder and editor remain specific to mice.

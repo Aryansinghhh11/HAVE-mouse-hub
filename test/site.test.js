@@ -39,17 +39,21 @@ test('Preview allows reading the catalogue and denies writes, private files and 
   assert.equal(page.headers.get('access-control-allow-origin'),null);
 });
 
-test('Gear links go directly to the expected stores with isolated new tabs', () => {
-  const html = fs.readFileSync('public/index.html','utf8');
-  const gear = html.split('id="gear"')[1].split('</section>')[0];
-  const counts = {};
-  for (const [,attrs,href] of gear.matchAll(/<a ([^>]*?)href="([^"]+)"/g)) {
-    const url = new URL(href);
-    assert.equal(url.protocol, 'https:');
-    assert.match(attrs, /rel="noopener noreferrer"/);
-    assert.match(attrs, /target="_blank"/);
-    counts[url.hostname] = (counts[url.hostname] || 0) + 1;
+test('Shared collection supports every family without retailer links',()=>{
+  const html=fs.readFileSync('public/index.html','utf8');
+  const gear=require('node:vm').runInNewContext(fs.readFileSync('public/gear.js','utf8'),{window:{}});
+  const ids=new Set(rows.map(m=>m.id));
+  const rewrites=require('../vercel.json').rewrites;
+  assert.doesNotMatch(html,/amazon\.in|flipkart\.com|headphonezone\.in|target="_blank"/);
+  for(const family of ['Mice','Headphones','IEMs','Keyboards']){
+    assert.ok(html.includes('data-family="'+family+'"'));
+    if (family!=='Mice') assert.ok(gear.filter(m=>m.family===family).length>=2);
   }
-  assert.deepEqual(counts, {'www.headphonezone.in':6,'www.flipkart.com':2,'www.amazon.in':2});
-  for (const [,id] of gear.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(gear.includes('id="'+id+'"'));
+  for(const m of gear) {
+    assert.ok(!ids.has(m.id));
+    ids.add(m.id);
+    assert.ok(m.name && m.summary && m.pros.length && m.cons.length && m.verdict);
+    assert.ok(m.family==='Keyboards'?m.layout && m.switches:m.driver && m.tone);
+    assert.ok(fs.existsSync('public/'+m.image)||rewrites.some(r=>r.source==='/'+m.image && r.destination.startsWith('https://www.headphonezone.in/cdn/shop/files/')));
+  }
 });

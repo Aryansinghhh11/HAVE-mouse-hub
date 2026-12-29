@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="catalogue.js" defer></script>
+  <script src="gear.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -30,10 +31,10 @@
   <div class="wrap top">
     <a class="logo" href="#home" aria-label="HAVE home"><img src="images/logo.jpg" alt="HAVE"></a>
     <nav id="nav" aria-label="Main">
-      <a href="#home" aria-current="location">Home</a><a href="#mice">Collection</a><a href="#compare">Compare</a><a href="#gear">Gear</a><a href="#faq">FAQ</a><a href="#host">Collaborate</a>
+      <a href="#home" aria-current="location">Home</a><a href="#mice">Collection</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#host">Collaborate</a>
     </nav>
     <div class="utility">
-      <button class="iconbtn" id="find" aria-label="Search mice"><svg><use href="#i-search"/></svg></button>
+      <button class="iconbtn" id="find" aria-label="Search the catalogue"><svg><use href="#i-search"/></svg></button>
       <button class="saved" id="saved" aria-pressed="false"><svg><use href="#i-heart"/></svg><span>Saved</span> <b id="count">0</b></button>
       <button class="iconbtn" id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
     </div>
@@ -46,21 +47,22 @@
       <div class="eyebrow"><svg><use href="#i-mouse"/></svg> HAVE &nbsp; / &nbsp; Mouse guide</div>
       <h1>Find your<br><span>click.</span></h1>
       <p>From fast flicks to long workdays, find a mouse that fits your hand and your budget.</p>
-      <div class="actions"><button class="btn primary" id="match"><svg><use href="#i-fit"/></svg>Find my mouse</button><a href="#mice" class="btn secondary">Explore mice</a></div><a class="gear-hop" href="#gear">Headphones, IEMs &amp; keyboards ↘</a>
+      <div class="actions"><button class="btn primary" id="match"><svg><use href="#i-fit"/></svg>Find my mouse</button><a href="#mice" class="btn secondary">Explore mice</a></div><a class="gear-hop" href="#mice" data-open-gear>Headphones, IEMs &amp; keyboards ↘</a>
     </div>
   </section>
   <section id="mice" class="wrap section">
+    <div id="gear" class="filters families" role="group" aria-label="Product type"><button data-family="Mice" aria-pressed="true">Mice</button><button data-family="Headphones" aria-pressed="false">Headphones</button><button data-family="IEMs" aria-pressed="false">IEMs</button><button data-family="Keyboards" aria-pressed="false">Keyboards</button><button data-family="All" aria-pressed="false">All</button></div>
     <div class="shelf">
       <div class="collection-heading"><h2 id="collection-title">The collection</h2><span id="total"></span></div>
-      <div class="filters" role="group" aria-label="Filter by use">
+      <div class="filters" role="group" id="mouse-filters" aria-label="Filter by use">
         <button data-cat="all" aria-pressed="true">All mice</button><button data-cat="gaming" aria-pressed="false">Gaming</button><button data-cat="productivity" aria-pressed="false">Productivity</button><button data-cat="lightweight" aria-pressed="false">Lightweight</button>
       </div>
     </div>
-    <div id="search-bar" hidden><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search by model, brand or sensor" aria-label="Search by model, brand or sensor"><button class="iconbtn" id="clear" aria-label="Close search"><svg><use href="#i-close"/></svg></button></div>
+    <div id="search-bar" hidden><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search by model, brand or spec" aria-label="Search by model, brand or spec"><button class="iconbtn" id="clear" aria-label="Close search"><svg><use href="#i-close"/></svg></button></div>
     <p id="result" role="status" class="sr"></p>
     <div id="grid"></div>
-    <div class="empty" id="empty" hidden><p id="empty-message"></p><button class="btn secondary" id="reset">Show all mice</button></div>
-    <div class="more"><button class="btn secondary" id="more" hidden>Show more mice</button><span id="progress"></span></div>
+    <div class="empty" id="empty" hidden><p id="empty-message"></p><button class="btn secondary" id="reset">Reset filters</button></div>
+    <div class="more"><button class="btn secondary" id="more" hidden>Show more</button><span id="progress"></span></div>
     <noscript>Enable JavaScript to browse the collection and compare models.</noscript>
   </section>
   <section id="spotlight" class="spotlight" aria-label="Featured mouse">
@@ -74,100 +76,14 @@
   </section>
   <section id="compare" class="blush">
     <div class="wrap section">
-      <h2>Compare mice</h2>
-      <p>Pick two models to see how they differ.</p>
-      <div class="selectors"><label>First mouse<select id="compare-a"></select></label><label>Second mouse<select id="compare-b"></select></label></div>
+      <h2>Compare models</h2>
+      <p>Choose a category and two products to compare.</p><label class="kind">Category<select id="kind"><option>Mice</option><option>Headphones</option><option>IEMs</option><option>Keyboards</option></select></label>
+      <div class="selectors"><label>First model<select id="compare-a"></select></label><label>Second model<select id="compare-b"></select></label></div>
       <div id="comparison" aria-live="polite"></div>
       <p class="note">Prices are from the HAVE catalogue and may vary by retailer.</p>
     </div>
   </section>
-  <section class="wrap section" id="gear" aria-labelledby="gear-title">
-    <div class="shelf">
-      <h2 id="gear-title">Complete your setup</h2>
-      <div class="filters" role="group" aria-label="Gear category">
-        <button aria-controls="gear-0" aria-pressed="true">Headphones</button>
-        <button aria-controls="gear-1" aria-pressed="false">IEMs</button>
-        <button aria-controls="gear-2" aria-pressed="false">Keyboards</button>
-      </div>
-    </div>
-    <div class="gear-grid" id="gear-0" role="group" aria-label="Headphones">
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M12 40V30a20 20 0 0 1 40 0v10M17 27a15 15 0 0 1 30 0"/><rect x="9" y="31" width="13" height="22" rx="6"/><rect x="42" y="31" width="13" height="22" rx="6"/></svg><span>FiiO</span></div>
-        <h3>FG3</h3>
-        <strong>Closed-back gaming headset</strong>
-        <p>Enclosed earcups help keep game audio to yourself in a shared room.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.headphonezone.in/products/fiio-fg3" aria-label="FG3 at Headphone Zone (new tab)">₹6,999 · Headphone Zone ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M12 40V30a20 20 0 0 1 40 0v10M17 27a15 15 0 0 1 30 0"/><rect x="9" y="31" width="13" height="22" rx="6"/><rect x="42" y="31" width="13" height="22" rx="6"/></svg><span>FiiO × Jade Audio</span></div>
-        <h3>JT1</h3>
-        <strong>Closed-back · Bass emphasis</strong>
-        <p>For players who like more low-end impact in engines and explosions.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.headphonezone.in/products/fiio-x-jade-audio-jt1" aria-label="JT1 at Headphone Zone (new tab)">₹5,499 · Headphone Zone ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M12 40V30a20 20 0 0 1 40 0v10M17 27a15 15 0 0 1 30 0"/><rect x="9" y="31" width="13" height="22" rx="6"/><rect x="42" y="31" width="13" height="22" rx="6"/></svg><span>Audeze</span></div>
-        <h3>LCD-GX</h3>
-        <strong>Open-back · Planar magnetic</strong>
-        <p>A spacious listening option for a quiet desk. People nearby can hear some of your game.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.headphonezone.in/products/audeze-lcd-gx" aria-label="LCD-GX at Headphone Zone (new tab)">₹92,999 · Headphone Zone ↗</a>
-      </article>
-    </div>
-    <div class="gear-grid" id="gear-1" role="group" aria-label="IEMs" hidden>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M17 38C0 8 32 6 26 29S9 54 25 57M47 38C64 8 32 6 38 29s17 25 1 28"/><circle cx="19" cy="34" r="8"/><circle cx="45" cy="34" r="8"/><path d="m24 40 5 5m11-5-5 5"/></svg><span>Headphone Zone × KZ</span></div>
-        <h3>EDX Pro</h3>
-        <strong>10 mm dynamic driver</strong>
-        <p>A simple first pair for a small budget. Try different tip sizes for a good seal.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.headphonezone.in/products/headphone-zone-x-kz-edx-pro" aria-label="EDX Pro at Headphone Zone (new tab)">₹999 · Headphone Zone ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M17 38C0 8 32 6 26 29S9 54 25 57M47 38C64 8 32 6 38 29s17 25 1 28"/><circle cx="19" cy="34" r="8"/><circle cx="45" cy="34" r="8"/><path d="m24 40 5 5m11-5-5 5"/></svg><span>KZ</span></div>
-        <h3>ZSN Pro X</h3>
-        <strong>Hybrid drivers</strong>
-        <p>Combines a dynamic driver and a balanced armature in each earpiece.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.headphonezone.in/products/kz-zsn-pro-x" aria-label="ZSN Pro X at Headphone Zone (new tab)">₹1,949 · Headphone Zone ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><path d="M17 38C0 8 32 6 26 29S9 54 25 57M47 38C64 8 32 6 38 29s17 25 1 28"/><circle cx="19" cy="34" r="8"/><circle cx="45" cy="34" r="8"/><path d="m24 40 5 5m11-5-5 5"/></svg><span>Final</span></div>
-        <h3>VR3000</h3>
-        <strong>Gaming IEM · Wired</strong>
-        <p>Designed for spatial cues in games. A compact alternative to an over-ear headset.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.headphonezone.in/products/final-vr3000" aria-label="VR3000 at Headphone Zone (new tab)">₹6,299 · Headphone Zone ↗</a>
-      </article>
-    </div>
-    <div class="gear-grid" id="gear-2" role="group" aria-label="Keyboards" hidden>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><rect x="3" y="15" width="58" height="34" rx="5"/><path stroke-dasharray="2 6" d="M11 24h44M11 32h44"/><path d="M21 40h22M11 40h2m38 0h2"/></svg><span>Cosmic Byte</span></div>
-        <h3>Pandora CB-GK-26</h3>
-        <strong>Tenkeyless · Red switches</strong>
-        <p>Drops the number pad to give your mouse more room for wide swipes.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/cosmic-byte-cb-gk-26-pandora-tkl-mechanical-keyboard-outemu-red-switches-wired-usb-gaming/p/itm82b2d6fee9aaf" aria-label="Pandora CB-GK-26 at Flipkart (new tab)">Check price on Flipkart ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><rect x="3" y="15" width="58" height="34" rx="5"/><path stroke-dasharray="2 6" d="M11 24h44M11 32h44"/><path d="M21 40h22M11 40h2m38 0h2"/></svg><span>Logitech G</span></div>
-        <h3>G213 Prodigy</h3>
-        <strong>Full size · LIGHTSYNC RGB</strong>
-        <p>Keep the number pad for spreadsheets and use separate media keys while playing.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/dp/B01K48R5V4" aria-label="G213 Prodigy at Amazon India (new tab)">Check price on Amazon India ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><rect x="3" y="15" width="58" height="34" rx="5"/><path stroke-dasharray="2 6" d="M11 24h44M11 32h44"/><path d="M21 40h22M11 40h2m38 0h2"/></svg><span>Redragon</span></div>
-        <h3>K617 Fizz</h3>
-        <strong>60% · Mechanical</strong>
-        <p>A compact layout for small desks. Use key combinations for the missing function row.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.amazon.in/dp/B09BVCVTBC" aria-label="K617 Fizz at Amazon India (new tab)">Check price on Amazon India ↗</a>
-      </article>
-      <article>
-        <div class="gear-art"><svg aria-hidden="true" viewBox="0 0 64 64"><rect x="3" y="15" width="58" height="34" rx="5"/><path stroke-dasharray="2 6" d="M11 24h44M11 32h44"/><path d="M21 40h22M11 40h2m38 0h2"/></svg><span>Cosmic Byte</span></div>
-        <h3>Artemis CB-GK-31</h3>
-        <strong>Per-key RGB · Red switches</strong>
-        <p>Choose this wired mechanical board if you want to highlight specific game controls.</p>
-        <a target="_blank" rel="noopener noreferrer" href="https://www.flipkart.com/cosmic-byte-cb-gk-31-artemis-per-key-rgb-mechanical-red-switch-wired-usb-gaming-keyboard/p/itm82fd3d478ecfa" aria-label="Artemis CB-GK-31 at Flipkart (new tab)">Check price on Flipkart ↗</a>
-      </article>
-    </div>
-    <p class="note">Prices are a guide. Check the retailer for current prices and availability.</p>
-  </section>
+
   <section class="wrap section split" id="faq">
     <div><h2>Common questions</h2><p>Get to know the specs before you choose.</p></div>
     <div class="faqs">
@@ -181,7 +97,7 @@
   </section>
   <section id="host" class="blush">
     <div class="wrap section split">
-      <div><h2>Suggest a mouse</h2><p>Have a model in mind for the collection? Send the brand, model and what makes it worth a closer look.</p></div>
+      <div><h2>Suggest a product</h2><p>Have a model in mind for the collection? Send the brand, model and what makes it worth a closer look.</p></div>
       <form id="host-form" method="post">
         <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
         <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="180"></label>

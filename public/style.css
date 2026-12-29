@@ -275,26 +275,13 @@ h2,#model{font:760 clamp(2rem,3.1vw,3.4rem)/1.1 Manrope,DM,sans-serif;letter-spa
 @media(min-width:891px){nav{gap:clamp(14px,1.75vw,30px);left:47%}}
 .gear-hop{margin-top:18px;font-weight:650;font-size:.91rem;color:#853351}
 .gear-hop:hover,#gear article a:hover{text-decoration:underline;text-underline-offset:4px}
-#gear{border-bottom:1px solid var(--line)}
-#gear .shelf,#gear .filters{display:flex;flex-wrap:wrap}
-.gear-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-#gear-2{grid-template-columns:repeat(4,minmax(0,1fr))}
-#gear article{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:20px}
-.gear-art{display:flex;align-items:center;gap:14px;font:600 .78rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#823352}
-.gear-art svg{width:64px;height:64px;flex:none;padding:12px;background:var(--pink);border-radius:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
-#gear article:nth-child(even) .gear-art svg{background:#efeafb;color:#574074}
-#gear h3{font:750 1.45rem/1.2 Manrope,DM,sans-serif;letter-spacing:-.04em;margin:24px 0 6px}
-#gear strong{font-size:.87rem;font-weight:600}
-#gear article p{font-size:.95rem;margin:14px 0 26px}
-#gear article a{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;color:#893450;font-size:.93rem;font-weight:700}
-#gear .note{margin-top:18px}
-@media(max-width:1150px){#gear-2{grid-template-columns:1fr 1fr}}
-@media(max-width:850px){.gear-grid,#gear-2{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){
-  .gear-grid,#gear-2{grid-template-columns:1fr}
-  #gear .filters button{padding:9px 11px;font-size:.82rem}
-  #gear .filters{gap:5px}
-}
+.families{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;scroll-margin-top:20px}
+.families button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.kind{display:block;max-width:320px;margin-top:20px}
+.photo .product-image,.detail-head .product-image{object-fit:contain;padding:8%;background:white;mix-blend-mode:multiply;filter:none}
+.missing{display:grid;place-items:center;height:100%;padding:15px;text-align:center}
+.price,.meta{flex-wrap:wrap}
+@media(max-width:600px){.families button{flex:1 0 auto;padding:8px 10px}}
 @keyframes hover-mouse{50%{transform:translateY(-7px) rotate(-10deg);filter:drop-shadow(0 6px 3px #b6376859)}}
 @keyframes studio-zoom{0%,100%{transform:scale(1.005)}50%{transform:scale(1.045)}}
 @keyframes gleam{from{left:-60%}to{left:130%}}
@@ -306,5 +293,5 @@ h2,#model{font:760 clamp(2rem,3.1vw,3.4rem)/1.1 Manrope,DM,sans-serif;letter-spa
   header .logo:hover img,header .logo:focus-visible img{scale:1.06}
   header .logo img{transition:scale .3s}
   .gear-art svg{transition:transform .25s}
-  #gear article:hover svg{transform:rotate(-7deg)}
+
 }
