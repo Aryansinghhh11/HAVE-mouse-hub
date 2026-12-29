@@ -287,7 +287,7 @@
   if ('IntersectionObserver' in window) {
     const visibility=new IntersectionObserver(([entry])=>{
       home.classList.toggle('viewer-visible',entry.isIntersecting);
-    });
+    },{rootMargin:'-84px 0px 0px 0px'});
     visibility.observe(viewer);
   }
   addEventListener('resize',layout);
