@@ -9,11 +9,12 @@
   <title>HAVE — Mouse Hub</title>
   <link rel="icon" href="images/logo.jpg">
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=vanilla1">
+  <link rel="stylesheet" href="style.css?v=inside1">
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="catalogue.js" defer></script>
   <script src="gear.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="mouse.js" defer></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,12 +44,28 @@
 </header>
 <main>
   <section id="home" class="hero">
+    <div class="mouse-stage">
     <img class="studio" src="images/blush-studio.png" alt="" fetchpriority="high" width="1536" height="1024">
     <div class="wrap hero-content">
       <div class="eyebrow"><svg><use href="#i-mouse"/></svg> HAVE &nbsp; / &nbsp; Mouse guide</div>
       <h1>Find your<br><span>click.</span></h1>
       <p>From fast flicks to long workdays, find a mouse that fits your hand and your budget.</p>
       <div class="actions"><button class="btn primary" id="match"><svg><use href="#i-fit"/></svg>Find my mouse</button><a href="#mice" class="btn secondary">Explore mice</a></div><a class="gear-hop" href="#mice" data-open-gear>Headphones, IEMs &amp; keyboards ↘</a>
+    </div>
+  
+      <div id="viewer" hidden role="group" aria-label="Interactive concept mouse">
+        <div class="viewport3d">
+          <div class="floor"></div>
+          <canvas id="mouse3d" tabindex="0" aria-label="3D mouse. Drag sideways or press the left and right arrows to rotate. Use up and down to change layers.">A pink concept mouse with removable covers, wheel, switches, electronics and an optical sensor.</canvas>
+          <button class="rotate-back" aria-label="Reset mouse rotation" title="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.8 8M4 4v6h6"/></svg></button>
+        </div>
+        <div class="part-controls">
+          <button id="prevPart" aria-label="Previous layer">‹</button>
+          <div class="part-text" aria-live="polite" aria-atomic="true"><strong id="partName"></strong><span id="partInfo"></span></div>
+          <button id="nextPart" aria-label="Next layer">›</button>
+        </div>
+        <div class="part-progress" aria-hidden="true"><i></i></div>
+      </div>
     </div>
   </section>
   <section id="mice" class="wrap section">
