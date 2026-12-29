@@ -324,30 +324,42 @@
   showPick();
 
   // Forward only the fields the visitor knowingly submits. No duplicate public inbox.
-  const form = $('#host-form');
-  form.onsubmit = async e => {
-    e.preventDefault();
-    const button = form.querySelector('button');
-    if (button.disabled || !form.reportValidity()) return;
-    const data = Object.fromEntries(new FormData(form));
-    if (Object.values(data).some(v => !v.trim())) {
-      $('#sent').textContent = 'Please fill in all five fields.';
-      return;
-    }
-    button.disabled = true;
-    $('#sent').textContent = 'Sending…';
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/rajputaryan.0221@gmail.com', {
-        method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
-        credentials:'omit', body:JSON.stringify(data), signal:AbortSignal.timeout(15000)
-      });
-      if (!response.ok || String((await response.json()).success) !== 'true') throw new Error();
-      $('#sent').textContent = 'Thank you. Your suggestion was sent.';
-      form.reset();
-    } catch {
-      $('#sent').textContent = 'Delivery could not be confirmed. Keep this message and try again later.';
-    } finally { button.disabled = false; }
-  };
+  function connectForm(form, status, signup = false) {
+    form.onsubmit = async e => {
+      e.preventDefault();
+      const button = form.querySelector('button');
+      if (button.disabled || !form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form));
+      if (signup) {
+        if (!data.phone.trim()) delete data.phone;
+        else if (!/^[0-9]{7,15}$/.test(data.phone.replace(/[+ ]/g,''))) {
+          status.textContent = 'Enter 7 to 15 digits or leave the mobile number blank.';
+          form.elements.phone.focus();
+          return;
+        }
+        data.beta = data.beta || 'No';
+        data._subject = 'HAVE lab signup';
+      } else if (Object.values(data).some(v => !v.trim())) {
+        status.textContent = 'Please fill in all five fields.';
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/rajputaryan.0221@gmail.com', {
+          method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
+          credentials:'omit', body:JSON.stringify(data), signal:AbortSignal.timeout(15000)
+        });
+        if (!response.ok || String((await response.json()).success) !== 'true') throw new Error();
+        status.textContent = signup ? 'Thank you! Your signup request was sent.' : 'Thank you. Your suggestion was sent.';
+        form.reset();
+      } catch {
+        status.textContent = 'Delivery could not be confirmed. Please try again later.';
+      } finally { button.disabled = false; }
+    };
+  }
+  connectForm($('#host-form'), $('#sent'));
+  connectForm($('#lab-form'), $('.lab-status'), true);
   const guide = $('#guide'), question = $('#question'), toggle = $('#chat-toggle');
   function setGuide(open) {
     guide.hidden = !open;
