@@ -413,9 +413,9 @@ nav.open,dialog,#guide,dialog .close,.save,input,select,textarea,.skip:focus{bac
 .viper{position:absolute;width:min(85cqw,94cqh);aspect-ratio:1;left:50%;top:47%;translate:-50% -50%;filter:url(#paper) drop-shadow(7px 22px 14px #5525314a) drop-shadow(12px 47px 32px #8b4a5826);user-select:none;pointer-events:none}
 /* Homepage-only matte finish, aligned to the square photo at every size. */
 .viper img{display:block;width:100%;height:100%}
-.viper::after{content:"";position:absolute;mask-image:radial-gradient(ellipse,#000 66%,transparent 99%)}
-.pose-angled::after{inset:39% 15% 35% 60%;background:linear-gradient(60deg,#090a14 9%,#13151f 29%,#21242d 51%,#22252e 73%,#21242d)}
-.pose-top::after{inset:72% 40% 7% 39%;background:radial-gradient(ellipse at 60% 18%,#323338,#26272c 34%,#191a1f 60%,#131419 80%)}
+.viper::after{content:"";position:absolute;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 100%)}
+.pose-angled::after{inset:37% 13% 33% 58%;background:linear-gradient(60deg,#090a14 9%,#13151f 29%,#21242d 51%,#22252e 73%,#21242d)}
+.pose-top::after{inset:71% 39% 6% 38%;background:radial-gradient(ellipse at 60% 18%,#323338,#26272c 34%,#191a1f 60%,#131419 80%)}
 .pose-side::after{width:4%;height:1.5%;left:81%;top:43.7%;transform:rotate(34deg);background:linear-gradient(#34383e,#484e55 64%,#434952)}
 .viper + .viper{opacity:0}
 @media(prefers-reduced-motion:no-preference){
