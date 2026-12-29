@@ -35,6 +35,10 @@
  motion.addEventListener('change',()=>{if(motion.matches)root.getAnimations({subtree:true}).forEach(a=>a.cancel())});
  function focus(el){
    el.tabIndex=-1;el.focus({preventScroll:true});
+   if (el===title) {
+     root.scrollIntoView({block:'start',behavior:'instant'});
+     return;
+   }
    const y=el.getBoundingClientRect().top;
    if(y<85||y>innerHeight*.6)el.scrollIntoView({block:'center',behavior:'instant'});
  }
@@ -135,7 +139,7 @@
      if(cardUrl)URL.revokeObjectURL(cardUrl);
      result=null;winner=-1;answers=[];step=0;root.classList.remove('done');
      title.textContent=initial[0];intro.textContent=initial[1];
-     paint();ask();focus(title);
+     paint();ask(false);focus(title);
    });
    tools.append(download,retake);stage.append(tools);
    paint();
