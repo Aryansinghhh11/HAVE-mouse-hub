@@ -111,9 +111,9 @@
       const spot=max(0,-.44*nx+.46*ny+.77*nz);
       const strip=max(0,.72*nx+.66*ny+.21*nz);
       const glint=p[i+9]*(spot**20*42+strip**8*46+rim**4*24);
-      projected[k+3]=p[i+6]*light+glint;
-      projected[k+4]=p[i+7]*light+glint*1.04;
-      projected[k+5]=p[i+8]*light+glint*1.08+3;
+      // White paper coverage, darkened at grazing angles for a pen outline.
+      const tone=min(.94,(p[i+6]*light+glint)*.012)*(1-rim**6);
+      projected[k+3]=projected[k+4]=projected[k+5]=255*tone;
     }
   }
   function software(ctx){
@@ -148,6 +148,21 @@
           }
         }
       }
+      // Match the WebGL engraving in browsers using the CPU rasterizer.
+      const pitch=max(4,min(w,h)*.008);
+      for(let y=0;y<h;y++){
+        const bend=.11*sin(y*26/h)+.05*sin(y*69/h);
+        for(let x=0,n=y*w*4;x<w;x++,n+=4){
+          if(!rgb[n+3])continue;
+          const t=rgb[n]/255;
+          const a=(x+y)/pitch+bend, b=(x-y)/(pitch*1.23)-bend;
+          const main=abs(a-Math.floor(a)-.5)*2;
+          const cross=abs(b-Math.floor(b)-.5)*2;
+          const paper=min(1,max(0,.5+(t+.085-main)*pitch*.46),
+            max(0,.5+(.46+2.6*t-cross)*pitch*.46));
+          rgb[n]=rgb[n+1]=rgb[n+2]=255*paper;
+        }
+      }
       ctx.putImageData(frame,0,0);
     };
   }
@@ -164,10 +179,19 @@
         }`],
       [gl.FRAGMENT_SHADER,`
         precision highp float;
+        uniform vec2 size;
         varying vec3 tint;
         void main(){
           float noise=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
-          gl_FragColor=vec4(tint+(noise-.5)*.019,1.);
+          // Screen-space pen strokes stay fine as the shell rotates.
+          float pitch=max(4.,min(size.x,size.y)*.008);
+          float x=gl_FragCoord.x, y=size.y-gl_FragCoord.y;
+          float bend=.11*sin(y*26./size.y)+.05*sin(y*69./size.y);
+          float t=tint.r+(noise-.5)*.105;
+          float line=abs(fract((x+y)/pitch+bend)-.5)*2.;
+          float hatch=abs(fract((x-y)/(pitch*1.23)-bend)-.5)*2.;
+          float paper=clamp(.5+min(t+.085-line,.46+2.6*t-hatch)*pitch*.46,0.,1.);
+          gl_FragColor=vec4(vec3(paper),1.);
         }`]
     ]){
       const shader=gl.createShader(type);
@@ -205,6 +229,8 @@
     canvas=document.createElement('canvas');
     draw=software(canvas.getContext('2d'));
   }
+  canvas.style.filter='none';
+  viewer.querySelector('.floor').hidden=true;
   control.append(canvas);
   const home=.72;
   let angle=home, start=home, drag=null, mode='', last=0, frame=0;
