@@ -23,9 +23,29 @@
   }
 
   photos.forEach(photo => photo.firstElementChild.addEventListener('load', () => show(pose)));
-  reset.onclick = () => show(0);
+  let timer = null, startPose = 0;
+  function stopPreview(restore = true) {
+    if (timer === null) return;
+    clearTimeout(timer);
+    timer = null;
+    if (restore) show(startPose);
+  }
+  function advance() {
+    show(pose + 1);
+    timer = setTimeout(advance, 1150);
+  }
+  control.onpointerenter = event => {
+    if (event.pointerType !== 'mouse' || event.buttons || motion.matches || drag || timer !== null) return;
+    startPose = pose;
+    timer = setTimeout(advance, 350);
+  };
+  control.onpointerleave = () => stopPreview();
+  window.addEventListener('blur', () => stopPreview());
+  motion.addEventListener('change', () => stopPreview());
+  reset.onclick = () => { stopPreview(false); show(0); };
   control.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
+    stopPreview(false);
     control.setPointerCapture(event.pointerId);
     drag = { id: event.pointerId, x: event.clientX, pose };
   };
@@ -47,6 +67,7 @@
   };
   control.onkeydown = event => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    stopPreview(false);
     event.preventDefault();
     show(pose + (event.key === 'ArrowRight' ? 1 : -1));
   };
