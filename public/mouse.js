@@ -213,18 +213,30 @@
   }
   const home=$('#home'),stage=$('.mouse-stage'),viewer=$('#viewer');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const photo=$('.viper'),reset=$('.rotate-back');
-  let missing=false;
-  photo.addEventListener('error',()=>{missing=true;schedule()});
+  const photos=Array.from(viewer.querySelectorAll('.viper')),reset=$('.rotate-back');
+  const turn=tau/photos.length;
+  let active=0;
+  const ready=p=>p.complete&&p.naturalWidth>0;
+  photos.forEach(p=>p.addEventListener('load',schedule));
   let angle=0,manual=0,progress=0,step=-1,travel=0,raf=0,settle;
   function draw(final=false){
     raf=0;
     const t=progress=motion.matches?manual:clamp(($('#navbar').offsetHeight-home.getBoundingClientRect().top)/travel);
     step=Math.round(t*4);
-    const blend=missing||(photo.complete&&!photo.naturalWidth)?1:smooth(max(t/.10,abs(angle)/.17));
-    photo.style.opacity=1-blend;
+    // Only scrolling into the teardown exposes the illustrative renderer.
+    // Keep the last loaded shot while another angle decodes.
+    const blend=smooth((t-.1)/.12);
+    const pose=Math.round(angle/turn);
+    const next=(pose%photos.length+photos.length)%photos.length;
+    if(ready(photos[next]))active=next;
+    else if(!ready(photos[active]))active=max(0,photos.findIndex(ready));
+    photos.forEach((photo,i)=>{
+      photo.style.opacity=i===active?1-blend:0;
+      photo.setAttribute('aria-hidden',i!==active||blend===1);
+      photo.style.transform=motion.matches?'none':'perspective(950px) rotateY('+((angle/turn-pose)*24)+'deg)';
+    });
     canvas.style.opacity=blend;
-    reset.hidden=abs(angle)<.001;
+    reset.hidden=abs(sin(angle/2))<.001;
     if(!blend){clearTimeout(settle);return}
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
@@ -261,11 +273,19 @@
     schedule();
   };
   canvas.onpointerup=e=>{
+    if(drag&&e.pointerId===drag.id&&progress<=.1){
+      const dx=e.clientX-drag.start;
+      if(abs(dx)>12&&Math.round(angle/turn)===Math.round(drag.yaw/turn))
+        angle=(Math.round(drag.yaw/turn)+Math.sign(dx))*turn;
+    }
     if(drag&&e.pointerId===drag.id&&abs(e.clientX-drag.start)<5&&motion.matches)go(step===4?0:step+1);
   };
-  canvas.onlostpointercapture=()=>{drag=null};
+  canvas.onlostpointercapture=()=>{
+    drag=null;
+    if(progress<=.1){angle=Math.round(angle/turn)*turn;schedule()}
+  };
   canvas.onkeydown=e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){angle+=e.key==='ArrowRight'?.22:-.22;schedule()}
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){angle+=(e.key==='ArrowRight'?1:-1)*(progress<=.1?turn:.22);schedule()}
     else if(e.key==='ArrowUp'||e.key==='ArrowDown')go(step+(e.key==='ArrowDown'?1:-1));
     else return;
     e.preventDefault();
