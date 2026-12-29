@@ -324,22 +324,13 @@
   showPick();
 
   // Forward only the fields the visitor knowingly submits. No duplicate public inbox.
-  function connectForm(form, status, signup = false) {
+  function connectForm(form, status) {
     form.onsubmit = async e => {
       e.preventDefault();
       const button = form.querySelector('button');
       if (button.disabled || !form.reportValidity()) return;
       const data = Object.fromEntries(new FormData(form));
-      if (signup) {
-        if (!data.phone.trim()) delete data.phone;
-        else if (!/^[0-9]{7,15}$/.test(data.phone.replace(/[+ ]/g,''))) {
-          status.textContent = 'Enter 7 to 15 digits or leave the mobile number blank.';
-          form.elements.phone.focus();
-          return;
-        }
-        data.beta = data.beta || 'No';
-        data._subject = 'HAVE lab signup';
-      } else if (Object.values(data).some(v => !v.trim())) {
+      if (Object.values(data).some(v => !v.trim())) {
         status.textContent = 'Please fill in all five fields.';
         return;
       }
@@ -351,7 +342,7 @@
           credentials:'omit', body:JSON.stringify(data), signal:AbortSignal.timeout(15000)
         });
         if (!response.ok || String((await response.json()).success) !== 'true') throw new Error();
-        status.textContent = signup ? 'Thank you! Your signup request was sent.' : 'Thank you. Your suggestion was sent.';
+        status.textContent = 'Thank you. Your suggestion was sent.';
         form.reset();
       } catch {
         status.textContent = 'Delivery could not be confirmed. Please try again later.';
@@ -359,7 +350,6 @@
     };
   }
   connectForm($('#host-form'), $('#sent'));
-  connectForm($('#lab-form'), $('.lab-status'), true);
   const guide = $('#guide'), question = $('#question'), toggle = $('#chat-toggle');
   function setGuide(open) {
     guide.hidden = !open;
