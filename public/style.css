@@ -397,12 +397,12 @@ nav.open,dialog,#guide,dialog .close,.save,input,select,textarea,.skip:focus{bac
 #chat-toggle{border-color:#fff1dc}
 .photo .product-image,.detail-head .product-image{background-color:transparent}
 
-/* Scroll-driven product study */
+/* Product photo viewer */
 .hero{overflow:clip}
 .mouse-stage{width:100%;position:relative}
 .interactive.hero{display:block}
 .interactive .studio{display:none}
-.interactive .mouse-stage{position:sticky;top:var(--bar);display:grid;align-items:center;height:clamp(530px,calc(100svh - var(--bar)),820px)}
+.interactive .mouse-stage{display:grid;align-items:center;height:clamp(530px,calc(100svh - var(--bar)),820px)}
 .interactive .hero-content{pointer-events:none;grid-area:1/1;z-index:1}
 .interactive .hero-content>*{pointer-events:auto}
 #viewer{position:relative;grid-area:1/1;justify-self:end;margin-right:max(3%,calc(50% - 715px));width:min(53%,760px);height:100%;display:grid;grid-template-rows:minmax(0,1fr);padding:12px 0 32px;isolation:isolate}
@@ -415,7 +415,6 @@ nav.open,dialog,#guide,dialog .close,.save,input,select,textarea,.skip:focus{bac
 @media(prefers-reduced-motion:no-preference){
   .viper{transition:opacity .115s ease-out,transform .15s ease-out}
 }
-.viewport3d #mouse3d{filter:drop-shadow(5px 12px 9px #43202f42) drop-shadow(8px 30px 18px #72354527)}
 #mouse3d{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:pan-y pinch-zoom;outline-offset:-5px}
 #mouse3d:active{cursor:grabbing}
 #viewer button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff9ed96;border:1px solid #ac486c40;color:#922344;font:400 1.65rem/1 DM}

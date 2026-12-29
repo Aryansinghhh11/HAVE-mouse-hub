@@ -9,12 +9,12 @@
   <title>HAVE — Mouse Hub</title>
   <link rel="icon" href="images/logo.jpg">
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=viper2">
+  <link rel="stylesheet" href="style.css?v=viper3">
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="catalogue.js" defer></script>
   <script src="gear.js" defer></script>
   <script src="script.js" defer></script>
-  <script src="mouse.js?v=viper2" defer></script>
+  <script src="mouse.js?v=viper3" defer></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -52,7 +52,7 @@
       <div class="actions"><button class="btn primary" id="match"><svg><use href="#i-fit"/></svg>Find my mouse</button><a href="#mice" class="btn secondary">Explore mice</a></div><a class="gear-hop" href="#mice" data-open-gear>Headphones, IEMs &amp; keyboards ↘</a>
     </div>
   
-      <div id="viewer" hidden role="group" aria-label="Razer Viper V3 Pro with illustrative internal components">
+      <div id="viewer" hidden role="group" aria-label="Razer Viper V3 Pro product photos">
         <div class="viewport3d">
           <div class="floor"></div>
           <svg width="0" height="0" aria-hidden="true" class="cutout">
@@ -64,7 +64,7 @@
           <img class="viper" src="images/viper-side.png" alt="Viper V3 Pro side view" draggable="false">
           <img class="viper" src="images/viper-front.jpg" alt="Viper V3 Pro front angle" draggable="false">
           <img class="viper" src="images/viper-top.png" alt="Viper V3 Pro top view" draggable="false">
-          <canvas id="mouse3d" tabindex="0" aria-label="3D mouse. Drag sideways or press the left and right arrows to rotate. Use up and down to change layers.">Illustrative 3D view with removable covers, wheel, switches, electronics and an optical sensor.</canvas>
+          <div id="mouse3d" role="group" tabindex="0" aria-label="Drag sideways or use the left and right arrow keys to rotate the mouse"></div>
           <button class="rotate-back" aria-label="Reset mouse rotation" title="Reset rotation"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.8 8M4 4v6h6"/></svg></button>
         </div>
       </div>
